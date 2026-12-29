@@ -2,46 +2,27 @@
 <html lang="sw">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vikoba Smart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vicoba Smart — Usimamizi wa Vikundi</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{font-family:sans-serif;background:#f0f7f0;margin:0;padding:16px}
-h1{color:#1b7a43;text-align:center}
-.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0002}
-input,button{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #ccc;font-size:16px;box-sizing:border-box}
-button{background:#1b7a43;color:#fff;border:none;font-weight:bold}
-.total{font-size:26px;font-weight:bold;color:#1b7a43;text-align:center}
-li{padding:8px 0;border-bottom:1px solid #eee}
-.del{background:#c0392b;width:auto;padding:5px 10px;float:right}
+body{font-family:'Inter',sans-serif;background:#f0f9f4;color:#1f2937}
+.header-gradient{background:linear-gradient(135deg,#065f46,#047857 50%,#0d9488)}
+.card-shadow{box-shadow:0 4px 20px rgba(6,95,70,.08)}
+.modal-backdrop{background:rgba(15,23,42,.55)}
 </style>
 </head>
-<body>
-<h1>💰 Vikoba Smart</h1>
-<div class="card"><div>Jumla ya Michango</div><div class="total" id="total">TSh 0</div></div>
-<div class="card">
-<input id="name" placeholder="Jina la mwanachama">
-<input id="amount" type="number" placeholder="Kiasi (TSh)">
-<button onclick="add()">+ Ongeza Mchango</button>
+<body class="min-h-screen pb-20">
+<header class="header-gradient text-white shadow-lg sticky top-0 z-30">
+<div class="max-w-4xl mx-auto px-4 py-4">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<div class="flex items-center gap-2"><span class="text-2xl">🌸</span><h1 class="text-xl sm:text-2xl font-extrabold">Vicoba Smart</h1><span class="bg-amber-400/20 text-amber-200 border border-amber-300/40 text-[10px] font-bold px-2 py-0.5 rounded-full">PRO</span></div>
+<select id="groupSelect" onchange="switchGroup(this.value)" class="bg-white/15 border border-white/25 text-white text-sm font-semibold rounded-xl px-3 py-1.5 outline-none"></select>
 </div>
-<div class="card"><h3>Michango</h3><ul id="list"></ul></div>
-<script>
-let data=JSON.parse(localStorage.getItem('vikoba')||'[]');
-function show(){
- let t=0,list=document.getElementById('list');list.innerHTML='';
- data.forEach((d,i)=>{t+=d.amount;
-  list.innerHTML+='<li><b>'+d.name+'</b> - TSh '+d.amount.toLocaleString()+'<br><small>'+d.date+'</small><button class="del" onclick="del('+i+')">Futa</button></li>';});
- document.getElementById('total').textContent='TSh '+t.toLocaleString();
- localStorage.setItem('vikoba',JSON.stringify(data));
-}
-function add(){
- let n=document.getElementById('name').value.trim();
- let a=Number(document.getElementById('amount').value);
- if(!n||!a)return alert('Jaza jina na kiasi');
- data.push({name:n,amount:a,date:new Date().toLocaleDateString()});
- document.getElementById('name').value='';document.getElementById('amount').value='';show();
-}
-function del(i){if(confirm('Futa mchango huu?')){data.splice(i,1);show();}}
-show();
-</script>
-</body>
-</html>
+<div class="flex flex-wrap gap-2">
+<button onclick="openModal('supportModal')" class="bg-white/15 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-full">🎧 Msaada</button>
+<button onclick="openModal('adminPinModal')" class="bg-white/15 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-full">🛡️ Admin</button>
+<button onclick="openModal('lipaAdaModal')" class="bg-amber-400 text-amber-
