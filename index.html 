@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vikoba Smart</title>
+<style>
+body{font-family:sans-serif;background:#f0f7f0;margin:0;padding:16px}
+h1{color:#1b7a43;text-align:center}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0002}
+input,button{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #ccc;font-size:16px;box-sizing:border-box}
+button{background:#1b7a43;color:#fff;border:none;font-weight:bold}
+.total{font-size:26px;font-weight:bold;color:#1b7a43;text-align:center}
+li{padding:8px 0;border-bottom:1px solid #eee}
+.del{background:#c0392b;width:auto;padding:5px 10px;float:right}
+</style>
+</head>
+<body>
+<h1>💰 Vikoba Smart</h1>
+<div class="card"><div>Jumla ya Michango</div><div class="total" id="total">TSh 0</div></div>
+<div class="card">
+<input id="name" placeholder="Jina la mwanachama">
+<input id="amount" type="number" placeholder="Kiasi (TSh)">
+<button onclick="add()">+ Ongeza Mchango</button>
+</div>
+<div class="card"><h3>Michango</h3><ul id="list"></ul></div>
+<script>
+let data=JSON.parse(localStorage.getItem('vikoba')||'[]');
+function show(){
+ let t=0,list=document.getElementById('list');list.innerHTML='';
+ data.forEach((d,i)=>{t+=d.amount;
+  list.innerHTML+='<li><b>'+d.name+'</b> - TSh '+d.amount.toLocaleString()+'<br><small>'+d.date+'</small><button class="del" onclick="del('+i+')">Futa</button></li>';});
+ document.getElementById('total').textContent='TSh '+t.toLocaleString();
+ localStorage.setItem('vikoba',JSON.stringify(data));
+}
+function add(){
+ let n=document.getElementById('name').value.trim();
+ let a=Number(document.getElementById('amount').value);
+ if(!n||!a)return alert('Jaza jina na kiasi');
+ data.push({name:n,amount:a,date:new Date().toLocaleDateString()});
+ document.getElementById('name').value='';document.getElementById('amount').value='';show();
+}
+function del(i){if(confirm('Futa mchango huu?')){data.splice(i,1);show();}}
+show();
+</script>
+</body>
+</html>
